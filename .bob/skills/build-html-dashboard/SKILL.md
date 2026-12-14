@@ -22,7 +22,7 @@ description: CSVから静的な自己完結HTMLダッシュボードを作る手
 - Windows 実機での動作は、この環境（Mac）では確認できない。確認済みと書かず、「未確認（Windows実機で要確認）」と報告する。
 
 ## 手順
-1. **要件確認**: 目的・利用者・判断内容・使う CSV を確認する。不明点だけ質問する。
+1. **要件確認**: 目的・利用者・判断内容・使う CSV を確認する。KPIの遷移（クリックで詳細タブへ移るか）や、コメントなど利用者の入力欄が要るかも確認する。不明点だけ質問する。
 2. **設計書作成**: [`design-template.md`](design-template.md) を元に `docs/dashboard_design_<名前>.md` を作る。
 3. **承認**: 設計書をユーザーに提示し、承認を得るまで実装しない。修正があれば設計書を直す。
 4. **環境確認**: 上の表の「環境確認」を実行し、`ALL OK` を確認する。
@@ -31,14 +31,28 @@ description: CSVから静的な自己完結HTMLダッシュボードを作る手
 7. **検証**: 設計書の「検証項目」を1つずつ確認し、結果を報告する。確認できていない項目は未確認と明記する。
 8. **案内**: Windows 利用者向けに、`run_dashboard.bat` のダブルクリックか、`dashboard.html` をエクスプローラーから直接開く手順を案内する。
 
+## 既存ダッシュボードの改修
+機能追加・修正を頼まれたときも、先に設計書を直し、ユーザーに確認してから実装する（手順 2〜3）。
+- 修正するのは「設計書」と「生成スクリプト」（下の出力先の表）である。成果物の `dashboard.html` は生成物なので直接編集せず、スクリプトを実行して作り直す。
+- 設計書、`build_dashboard.py`、`dashboard.html` のどれかが見当たらないときは、実装を進める前にユーザーへ確認する。無いまま推測で作らない。
+- 表にない名前（`pump_dashboard.html`、`*-plan.md` など）を新しく作らない。既にあれば、設計書か成果物のどちらの役割か確認する。
+- 改修した項目に対応する検証項目を、設計書の「検証項目」に追加する。
+
 ## 出力先
-| 種別 | パス |
-|---|---|
-| 設計書 | `docs/dashboard_design_<名前>.md` |
-| 生成スクリプト | `dashboard/build_dashboard.py` |
-| 出力HTML | `dashboard/dashboard.html` |
-| 環境チェック | `dashboard/check_env.py`（既存） |
-| Windows起動 | `dashboard/run_dashboard.bat`（既存） |
+役割を区別する。**成果物は利用者に渡すもの、中間物は成果物を作るための途中のもの**である。
+| 区分 | ファイル | パス | 編集方法 |
+|---|---|---|---|
+| 入力 | 元CSV | `dummy_csv/*.csv` | 変更しない |
+| 中間物 | 設計書 | `docs/dashboard_design_<名前>.md` | 直接編集（実装前に承認を得る） |
+| 中間物 | 生成スクリプト | `dashboard/build_dashboard.py` | 直接編集 |
+| 中間物 | 環境チェック | `dashboard/check_env.py`（既存） | 原則変更しない |
+| 中間物 | `__pycache__/` | `dashboard/__pycache__/` | 編集しない（`.gitignore` 済み） |
+| 成果物 | ダッシュボードHTML | `dashboard/dashboard.html` | 編集しない。スクリプトで再生成する |
+| 成果物（補助） | Windows起動 | `dashboard/run_dashboard.bat`（既存） | 原則変更しない |
+
+- `build_dashboard.py` と `dashboard.html` の名前は、`run_dashboard.bat` が固定で参照するため変えない。設計書だけが `<名前>` ごとに分かれる。
+- そのため、現状は1リポジトリにダッシュボード1つが前提である。2つ目を作ると上書きされる。必要になったら、`.bat` の改修とあわせてユーザーに相談する。
+- 入力CSVは `dashboard/` の1つ上にある。スクリプトは `Path(__file__).parent.parent / "dummy_csv"` で参照する。
 
 ## 完了条件
 - 設計書がユーザーに承認されている。
