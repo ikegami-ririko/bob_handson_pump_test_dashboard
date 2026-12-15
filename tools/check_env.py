@@ -33,7 +33,7 @@ WORKAROUNDS = {
     "statistics": "Do not import statistics. Use sum(v)/len(v) and sorted(v)[len(v)//2] (write own mean/median).",
     "math": "Do not import math. Use ** 0.5 for sqrt and 3.141592653589793 for pi.",
     "pathlib": "Do not import pathlib. Use os.path.join / os.path.dirname instead.",
-    "argparse": "Do not import argparse. Drop CLI options and use fixed paths (dummy_csv/ and dashboard.html).",
+    "argparse": "Do not import argparse. Drop CLI options and use fixed paths (data/ and dashboard.html).",
     "collections": "Do not import collections. Use plain dict / list (dict.setdefault instead of defaultdict).",
     "itertools": "Do not import itertools. Use plain for-loops.",
     "webbrowser": "Do not import webbrowser. Skip auto-open and open dashboard.html by double-click.",
